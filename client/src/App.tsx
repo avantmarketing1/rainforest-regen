@@ -56,6 +56,7 @@ export default function App() {
   const [selectedZoneId, setSelectedZoneId] = useState<string | null>(null);
   const [tab, setTab] = useState<"map" | "plan" | "flora">("map");
   const [syncState, setSyncState] = useState<"idle" | "saving" | "saved">("idle");
+  const [exportingPdf, setExportingPdf] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
 
   const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -230,6 +231,19 @@ export default function App() {
     flash(`Created "${np.name}"`);
   };
 
+  const handleDownloadPdf = async () => {
+    if (!activeProject || !summary || activeProject.zones.length === 0 || exportingPdf) return;
+    setExportingPdf(true);
+    try {
+      await exportRegenPlanPdf(activeProject, summary);
+      flash("Downloaded PDF plan with satellite zone maps!");
+    } catch (err) {
+      flash(`PDF export error: ${(err as Error).message}`);
+    } finally {
+      setExportingPdf(false);
+    }
+  };
+
   const handleLogout = async () => {
     await api.logout();
     setUser(null);
@@ -304,11 +318,12 @@ export default function App() {
             </span>
             <button
               type="button"
-              disabled={activeProject.zones.length === 0}
-              onClick={() => exportRegenPlanPdf(activeProject, summary)}
+              disabled={activeProject.zones.length === 0 || exportingPdf}
+              onClick={handleDownloadPdf}
               className="ftf-btn ftf-btn-ochre !py-1.5 !px-3.5 !text-xs disabled:opacity-45"
             >
-              <Download className="w-3.5 h-3.5" /> Download PDF Plan
+              {exportingPdf ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
+              {exportingPdf ? "Rendering Map & PDF…" : "Download PDF Plan"}
             </button>
             <a
               href="https://fieldtoforestfarm.com.au/permaculture/app"
@@ -469,11 +484,12 @@ export default function App() {
               </div>
               <div className="flex flex-wrap gap-2">
                 <button
-                  disabled={activeProject.zones.length === 0}
-                  onClick={() => exportRegenPlanPdf(activeProject, summary)}
+                  disabled={activeProject.zones.length === 0 || exportingPdf}
+                  onClick={handleDownloadPdf}
                   className="ftf-btn ftf-btn-ochre disabled:opacity-45"
                 >
-                  <Download className="w-4 h-4" /> Download Full PDF Plan
+                  {exportingPdf ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
+                  {exportingPdf ? "Rendering Map & PDF…" : "Download Full PDF Plan"}
                 </button>
                 <button
                   disabled={summary.nurseryOrder.length === 0}

@@ -483,6 +483,29 @@ app.get(`${BASE}/api/spatial/elevation`, async (c) => {
   }
 });
 
+// Same-origin satellite tile proxy for crisp CORS-safe PDF map rendering (cached at Cloudflare edge)
+app.get(`${BASE}/api/map-tile/:z/:x/:y`, async (c) => {
+  const z = Number(c.req.param("z"));
+  const x = Number(c.req.param("x"));
+  const y = Number(c.req.param("y"));
+  if (!Number.isInteger(z) || !Number.isInteger(x) || !Number.isInteger(y) || z < 1 || z > 19 || x < 0 || y < 0) {
+    return c.text("Invalid tile coordinates", 400);
+  }
+  const upstream = `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`;
+  const resp = await fetch(upstream, {
+    headers: { "User-Agent": "FieldToForestFarm-RegenPlanner/1.0" },
+    cf: { cacheTtl: 86400, cacheEverything: true } as RequestInitCfProperties,
+  });
+  if (!resp.ok) return c.text("Tile unavailable", 502);
+  return new Response(resp.body, {
+    status: 200,
+    headers: {
+      "Content-Type": resp.headers.get("Content-Type") || "image/jpeg",
+      "Cache-Control": "public, max-age=86400",
+    },
+  });
+});
+
 // ── STATIC SPA SERVING AT /rainforest/app* ───────────────────────────────────
 app.get("/", (c) => c.redirect(`${BASE}/`, 302));
 
