@@ -1,0 +1,96 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+@import "@geoman-io/leaflet-geoman-free/dist/leaflet-geoman.css";
+
+@layer base {
+  body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #fbf8f2;
+    color: #22211d;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: "Fraunces", Georgia, serif;
+  }
+
+  .font-mono-code {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+.ftf-card {
+  background: #ffffff;
+  border: 1px solid #e6decb;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(31, 58, 46, 0.04);
+}
+
+.ftf-input {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid #d9cfb9;
+  background: #fbf8f2;
+  padding: 0.5rem 0.7rem;
+  font-size: 0.875rem;
+  color: #22211d;
+}
+.ftf-input:focus {
+  outline: none;
+  border-color: #1f3a2e;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(31, 58, 46, 0.12);
+}
+
+.ftf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 9999px;
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+.ftf-btn-primary {
+  background: #1f3a2e;
+  color: #fbf8f2;
+}
+.ftf-btn-primary:hover {
+  background: #2c4e3e;
+}
+.ftf-btn-ochre {
+  background: #c8892f;
+  color: #ffffff;
+}
+.ftf-btn-ochre:hover {
+  background: #ab711f;
+}
+.ftf-btn-outline {
+  background: #ffffff;
+  color: #1f3a2e;
+  border: 1px solid #d5cab4;
+}
+.ftf-btn-outline:hover {
+  background: #f5efe3;
+}
+
+.leaflet-container {
+  font-family: "Inter", sans-serif;
+  z-index: 1;
+}
+
+.regen-zone-tooltip {
+  background: rgba(21, 40, 31, 0.92) !important;
+  color: #fbf8f2 !important;
+  border: 1px solid rgba(200, 137, 47, 0.7) !important;
+  border-radius: 8px !important;
+  padding: 3px 8px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25) !important;
+}
+.regen-zone-tooltip::before {
+  display: none !important;
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Big Scrub Rainforest Regen Planner — Field to Forest",
+  "short_name": "Big Scrub Regen",
+  "description": "Map rainforest regeneration zones, calculate Big Scrub native species & spacing guides, and export grant-ready PDF planting plans.",
+  "start_url": "/rainforest/app/",
+  "scope": "/rainforest/app/",
+  "display": "standalone",
+  "background_color": "#fbf8f2",
+  "theme_color": "#1f3a2e",
+  "icons": [
+    {
+      "src": "/rainforest/app/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
