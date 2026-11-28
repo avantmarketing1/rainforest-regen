@@ -49,16 +49,16 @@ export function ZonePlanPanel({ zone, plan, onChange, onDelete }: Props) {
           <input
             value={zone.name}
             onChange={(e) => onChange({ ...zone, name: e.target.value })}
-            className="font-display font-semibold text-lg text-[#1f3a2e] bg-transparent border-b border-transparent hover:border-[#d5cab4] focus:border-[#1f3a2e] focus:outline-none w-full"
+            className="font-display font-semibold text-lg text-[#1f3a2e] dark:text-[#eef3ec] bg-transparent border-b border-transparent hover:border-[#d5cab4] dark:hover:border-[#344d40] focus:border-[#1f3a2e] dark:focus:border-[#5ea981] focus:outline-none w-full"
           />
-          <div className="text-xs text-[#6e6a60] mt-0.5 flex flex-wrap gap-x-3">
+          <div className="text-xs text-[#6e6a60] dark:text-[#9eb0a3] mt-0.5 flex flex-wrap gap-x-3">
             <span>
               <strong>{(zone.areaM2 / 10000).toFixed(2)} ha</strong> ({zone.areaM2.toLocaleString()} m²)
             </span>
             <span>
               <strong>{plan.totalStems.toLocaleString()}</strong> stems @ {plan.gridSpacingM} m
             </span>
-            <span className="text-[#c8892f] font-semibold">Est. ${Math.round(plan.estTotalAud).toLocaleString()} AUD</span>
+            <span className="text-[#c8892f] dark:text-[#e2a94c] font-semibold">Est. ${Math.round(plan.estTotalAud).toLocaleString()} AUD</span>
           </div>
         </div>
         <button
@@ -66,7 +66,7 @@ export function ZonePlanPanel({ zone, plan, onChange, onDelete }: Props) {
           onClick={() => {
             if (confirm(`Remove zone "${zone.name}"?`)) onDelete(zone.id);
           }}
-          className="text-neutral-400 hover:text-red-600 p-1.5"
+          className="text-neutral-400 hover:text-red-600 dark:hover:text-red-400 p-1.5"
           title="Delete zone"
         >
           <Trash2 className="w-4 h-4" />
@@ -74,7 +74,7 @@ export function ZonePlanPanel({ zone, plan, onChange, onDelete }: Props) {
       </div>
 
       {/* Sub-tabs */}
-      <div className="grid grid-cols-3 gap-1 bg-[#f5efe3] p-1 rounded-xl text-xs font-semibold">
+      <div className="grid grid-cols-3 gap-1 bg-[#f5efe3] dark:bg-[#1a2821] p-1 rounded-xl text-xs font-semibold">
         {(
           [
             ["site", "Site Ecology"],
@@ -86,7 +86,7 @@ export function ZonePlanPanel({ zone, plan, onChange, onDelete }: Props) {
             key={k}
             type="button"
             onClick={() => setSection(k)}
-            className={`py-1.5 rounded-lg transition ${section === k ? "bg-[#1f3a2e] text-white" : "text-[#4c4840]"}`}
+            className={`py-1.5 rounded-lg transition ${section === k ? "bg-[#1f3a2e] dark:bg-[#2f684e] text-white" : "text-[#4c4840] dark:text-[#9eb0a3]"}`}
           >
             {lbl}
           </button>
@@ -97,7 +97,7 @@ export function ZonePlanPanel({ zone, plan, onChange, onDelete }: Props) {
         <div className="space-y-3 text-xs">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
-              <label className="block font-semibold text-[#4c4840] mb-1">Landform / Position</label>
+              <label className="block font-semibold text-[#4c4840] dark:text-[#b6c6ba] mb-1">Landform / Position</label>
               <select
                 className="ftf-input !text-xs"
                 value={zone.landform}
@@ -111,7 +111,7 @@ export function ZonePlanPanel({ zone, plan, onChange, onDelete }: Props) {
               </select>
             </div>
             <div>
-              <label className="block font-semibold text-[#4c4840] mb-1">Soil Type</label>
+              <label className="block font-semibold text-[#4c4840] dark:text-[#b6c6ba] mb-1">Soil Type</label>
               <select
                 className="ftf-input !text-xs"
                 value={zone.soil}
@@ -125,7 +125,7 @@ export function ZonePlanPanel({ zone, plan, onChange, onDelete }: Props) {
               </select>
             </div>
             <div>
-              <label className="block font-semibold text-[#4c4840] mb-1">Aspect</label>
+              <label className="block font-semibold text-[#4c4840] dark:text-[#b6c6ba] mb-1">Aspect</label>
               <select
                 className="ftf-input !text-xs"
                 value={zone.aspect}
@@ -139,7 +139,7 @@ export function ZonePlanPanel({ zone, plan, onChange, onDelete }: Props) {
               </select>
             </div>
             <div>
-              <label className="block font-semibold text-[#4c4840] mb-1">Elevation (m ASL · Auto-fetched)</label>
+              <label className="block font-semibold text-[#4c4840] dark:text-[#b6c6ba] mb-1">Elevation (m ASL · Auto-fetched)</label>
               <input
                 type="number"
                 className="ftf-input !text-xs"
@@ -150,7 +150,7 @@ export function ZonePlanPanel({ zone, plan, onChange, onDelete }: Props) {
           </div>
 
           <div>
-            <label className="block font-semibold text-[#4c4840] mb-1">Existing Canopy / Weed Condition</label>
+            <label className="block font-semibold text-[#4c4840] dark:text-[#b6c6ba] mb-1">Existing Canopy / Weed Condition</label>
             <select
               className="ftf-input !text-xs"
               value={zone.canopyCondition}
@@ -165,7 +165,7 @@ export function ZonePlanPanel({ zone, plan, onChange, onDelete }: Props) {
           </div>
 
           <div>
-            <label className="block font-semibold text-[#4c4840] mb-1">Regeneration Goal</label>
+            <label className="block font-semibold text-[#4c4840] dark:text-[#b6c6ba] mb-1">Regeneration Goal</label>
             <select
               className="ftf-input !text-xs"
               value={zone.goal}
@@ -180,7 +180,7 @@ export function ZonePlanPanel({ zone, plan, onChange, onDelete }: Props) {
           </div>
 
           <div>
-            <label className="block font-semibold text-[#4c4840] mb-1">Planting Spacing Density</label>
+            <label className="block font-semibold text-[#4c4840] dark:text-[#b6c6ba] mb-1">Planting Spacing Density</label>
             <select
               className="ftf-input !text-xs"
               value={zone.densityPreset}
@@ -192,16 +192,16 @@ export function ZonePlanPanel({ zone, plan, onChange, onDelete }: Props) {
                 </option>
               ))}
             </select>
-            <p className="text-[11px] text-[#7c7669] mt-1">{DENSITY_GRID_M[zone.densityPreset].desc}</p>
+            <p className="text-[11px] text-[#7c7669] dark:text-[#8fa395] mt-1">{DENSITY_GRID_M[zone.densityPreset].desc}</p>
           </div>
 
-          <div className="flex flex-wrap gap-4 pt-1">
+          <div className="flex flex-wrap gap-4 pt-1 text-[#22211d] dark:text-[#d5e1d7]">
             <label className="flex items-center gap-2 cursor-pointer">
               <input
                 type="checkbox"
                 checked={zone.frostProne}
                 onChange={(e) => onChange({ ...zone, frostProne: e.target.checked })}
-                className="accent-[#1f3a2e]"
+                className="accent-[#1f3a2e] dark:accent-[#5ea981]"
               />
               <span>Frost-prone valley / pocket</span>
             </label>
@@ -210,7 +210,7 @@ export function ZonePlanPanel({ zone, plan, onChange, onDelete }: Props) {
                 type="checkbox"
                 checked={zone.excludeHighMyrtleRust}
                 onChange={(e) => onChange({ ...zone, excludeHighMyrtleRust: e.target.checked })}
-                className="accent-[#1f3a2e]"
+                className="accent-[#1f3a2e] dark:accent-[#5ea981]"
               />
               <span>Exclude High Myrtle Rust risk</span>
             </label>
@@ -221,7 +221,7 @@ export function ZonePlanPanel({ zone, plan, onChange, onDelete }: Props) {
       {section === "spacing" ? (
         <div className="space-y-3">
           {/* Visual Strata Bar */}
-          <div className="w-full h-3.5 rounded-full overflow-hidden flex bg-[#efe7d8]">
+          <div className="w-full h-3.5 rounded-full overflow-hidden flex bg-[#efe7d8] dark:bg-[#1a2821]">
             {plan.strataBreakdown.map((r) => (
               <div
                 key={r.stratum}
@@ -233,18 +233,18 @@ export function ZonePlanPanel({ zone, plan, onChange, onDelete }: Props) {
 
           <div className="space-y-2">
             {plan.strataBreakdown.map((r) => (
-              <div key={r.stratum} className="rounded-xl bg-[#fbf8f2] border border-[#ebe2d0] p-3 text-xs space-y-1">
+              <div key={r.stratum} className="rounded-xl bg-[#fbf8f2] dark:bg-[#1a2821] border border-[#ebe2d0] dark:border-[#2a3e34] p-3 text-xs space-y-1">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-semibold text-[#1f3a2e] flex items-center gap-2">
+                  <span className="font-semibold text-[#1f3a2e] dark:text-[#eef3ec] flex items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: STRATUM_META[r.stratum].color }} />
                     {r.label}
                   </span>
-                  <span className="font-mono-code font-bold text-[#c8892f]">
+                  <span className="font-mono-code font-bold text-[#c8892f] dark:text-[#e2a94c]">
                     {r.stems} stems ({r.targetPct}%)
                   </span>
                 </div>
-                <div className="text-[11px] font-medium text-[#1f3a2e]">Spacing: {r.centreSpacingM}</div>
-                <div className="text-[11px] text-[#6e6a60]">{r.role}</div>
+                <div className="text-[11px] font-medium text-[#1f3a2e] dark:text-[#b6d6c1]">Spacing: {r.centreSpacingM}</div>
+                <div className="text-[11px] text-[#6e6a60] dark:text-[#9eb0a3]">{r.role}</div>
               </div>
             ))}
           </div>
@@ -254,11 +254,11 @@ export function ZonePlanPanel({ zone, plan, onChange, onDelete }: Props) {
       {section === "species" ? (
         <div className="space-y-2.5">
           <div className="flex items-center justify-between text-xs">
-            <span className="text-[#6e6a60]">
+            <span className="text-[#6e6a60] dark:text-[#9eb0a3]">
               Programmatically ranked for <strong>{LANDFORM_LABELS[zone.landform]}</strong>
             </span>
             {hasCustom ? (
-              <button onClick={resetCustomisations} className="text-[#c8892f] font-semibold inline-flex items-center gap-1 hover:underline">
+              <button onClick={resetCustomisations} className="text-[#c8892f] dark:text-[#e2a94c] font-semibold inline-flex items-center gap-1 hover:underline">
                 <RotateCcw className="w-3 h-3" /> Reset auto mix
               </button>
             ) : null}
@@ -266,23 +266,23 @@ export function ZonePlanPanel({ zone, plan, onChange, onDelete }: Props) {
 
           <div className="max-h-[420px] overflow-y-auto pr-1 space-y-2">
             {plan.allocations.map((a) => (
-              <div key={a.species.id} className="rounded-xl bg-[#fbf8f2] border border-[#ebe2d0] p-2.5 text-xs space-y-1">
+              <div key={a.species.id} className="rounded-xl bg-[#fbf8f2] dark:bg-[#1a2821] border border-[#ebe2d0] dark:border-[#2a3e34] p-2.5 text-xs space-y-1">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="font-semibold italic text-[#1f3a2e]">{a.species.botanicalName}</span>
+                      <span className="font-semibold italic text-[#1f3a2e] dark:text-[#a8d8ba]">{a.species.botanicalName}</span>
                       {a.species.conservationStatus !== "Least Concern" ? (
-                        <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900 inline-flex items-center gap-0.5">
+                        <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 dark:bg-amber-500/20 text-amber-900 dark:text-amber-300 inline-flex items-center gap-0.5">
                           <ShieldAlert className="w-2.5 h-2.5" /> {a.species.conservationStatus.split(" ")[0]}
                         </span>
                       ) : null}
                       {a.species.myrtleRustRisk === "moderate" ? (
-                        <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-orange-100 text-orange-900 inline-flex items-center gap-0.5">
+                        <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-orange-100 dark:bg-orange-500/20 text-orange-900 dark:text-orange-300 inline-flex items-center gap-0.5">
                           <AlertTriangle className="w-2.5 h-2.5" /> Myrtle Rust: Mod
                         </span>
                       ) : null}
                     </div>
-                    <div className="text-[#5e5a52]">
+                    <div className="text-[#5e5a52] dark:text-[#c4cfc5]">
                       {a.species.commonName} · {STRATUM_META[a.species.stratum].label.split(" (")[0]} · Space {a.recommendedSpacingM}
                     </div>
                   </div>
@@ -290,14 +290,14 @@ export function ZonePlanPanel({ zone, plan, onChange, onDelete }: Props) {
                     <input
                       type="number"
                       min="0"
-                      className="w-16 rounded-lg border border-[#d5cab4] bg-white px-2 py-1 text-right font-bold text-[#1f3a2e]"
+                      className="w-16 rounded-lg border border-[#d5cab4] dark:border-[#30473c] bg-white dark:bg-[#141f1a] px-2 py-1 text-right font-bold text-[#1f3a2e] dark:text-[#eef3ec]"
                       value={a.quantity}
                       onChange={(e) => setQty(a.species.id, Number(e.target.value || 0))}
                     />
                     <button
                       type="button"
                       onClick={() => excludeSpecies(a.species.id)}
-                      className="text-neutral-400 hover:text-red-600 p-0.5"
+                      className="text-neutral-400 hover:text-red-600 dark:hover:text-red-400 p-0.5"
                       title="Exclude from this zone"
                     >
                       <X className="w-3.5 h-3.5" />
@@ -305,8 +305,8 @@ export function ZonePlanPanel({ zone, plan, onChange, onDelete }: Props) {
                   </div>
                 </div>
                 {a.reasons.length > 0 ? (
-                  <div className="text-[11px] text-[#6e6a60] flex items-center gap-1">
-                    <Sprout className="w-3 h-3 text-[#6b8e5a] shrink-0" />
+                  <div className="text-[11px] text-[#6e6a60] dark:text-[#9eb0a3] flex items-center gap-1">
+                    <Sprout className="w-3 h-3 text-[#6b8e5a] dark:text-[#7ec39a] shrink-0" />
                     <span>{a.reasons.join(" · ")}</span>
                   </div>
                 ) : null}

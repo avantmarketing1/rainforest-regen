@@ -248,18 +248,18 @@ export function RegenMap({
   };
 
   return (
-    <div className="relative h-full min-h-[440px] lg:min-h-[620px] rounded-2xl overflow-hidden border border-[#dfd5c2] shadow-sm">
+    <div className="relative h-full min-h-[440px] lg:min-h-[620px] rounded-2xl overflow-hidden border border-[#dfd5c2] dark:border-[#26382f] shadow-sm">
       {/* Floating Search & Action Bar */}
       <div className="absolute top-3 left-14 right-3 z-[400] flex flex-wrap items-center gap-2 pointer-events-none">
-        <form onSubmit={handleSearch} className="pointer-events-auto flex items-center bg-white/95 backdrop-blur rounded-full shadow-md border border-[#dcd2be] px-3 py-1.5 flex-1 min-w-[210px] max-w-md">
-          <Search className="w-4 h-4 text-[#6e6a60] mr-2 shrink-0" />
+        <form onSubmit={handleSearch} className="pointer-events-auto flex items-center bg-white/95 dark:bg-[#141f1a]/95 backdrop-blur rounded-full shadow-md border border-[#dcd2be] dark:border-[#2f453a] px-3 py-1.5 flex-1 min-w-[210px] max-w-md">
+          <Search className="w-4 h-4 text-[#6e6a60] dark:text-[#9eb0a3] mr-2 shrink-0" />
           <input
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Find NSW Lot/DP (e.g. Lot 12 DP 755684) or address…"
-            className="w-full text-xs bg-transparent focus:outline-none text-[#22211d]"
+            className="w-full text-xs bg-transparent focus:outline-none text-[#22211d] dark:text-[#eef3ec] placeholder:text-[#7c7669] dark:placeholder:text-[#84998b]"
           />
-          <button type="submit" disabled={searching} className="text-xs font-bold text-[#1f3a2e] px-2 hover:text-[#c8892f]">
+          <button type="submit" disabled={searching} className="text-xs font-bold text-[#1f3a2e] dark:text-[#a8d8ba] px-2 hover:text-[#c8892f]">
             {searching ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : "Go"}
           </button>
         </form>
@@ -278,7 +278,7 @@ export function RegenMap({
         <button
           type="button"
           onClick={() => setBasemap((b) => (b === "satellite" ? "topo" : "satellite"))}
-          className="pointer-events-auto ftf-btn bg-white/95 text-[#1f3a2e] border border-[#dcd2be] shadow-md !py-2 !px-3 !text-xs"
+          className="pointer-events-auto ftf-btn bg-white/95 dark:bg-[#141f1a]/95 text-[#1f3a2e] dark:text-[#eef3ec] border border-[#dcd2be] dark:border-[#2f453a] shadow-md !py-2 !px-3 !text-xs"
           title="Toggle Satellite / Street Map"
         >
           <Layers className="w-3.5 h-3.5" />
@@ -288,7 +288,7 @@ export function RegenMap({
         <button
           type="button"
           onClick={locateMe}
-          className="pointer-events-auto ftf-btn bg-white/95 text-[#1f3a2e] border border-[#dcd2be] shadow-md !p-2"
+          className="pointer-events-auto ftf-btn bg-white/95 dark:bg-[#141f1a]/95 text-[#1f3a2e] dark:text-[#eef3ec] border border-[#dcd2be] dark:border-[#2f453a] shadow-md !p-2"
           title="Zoom to my GPS location"
         >
           <Compass className="w-4 h-4" />

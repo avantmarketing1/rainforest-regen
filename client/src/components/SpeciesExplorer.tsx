@@ -40,19 +40,19 @@ export function SpeciesExplorer({ activeZoneName, onPinToZone }: Props) {
       <div className="ftf-card p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-2xl font-semibold text-[#1f3a2e]">Big Scrub Native Flora Database</h2>
-            <p className="text-sm text-[#6e6a60]">
+            <h2 className="text-2xl font-semibold text-[#1f3a2e] dark:text-[#eef3ec]">Big Scrub Native Flora Database</h2>
+            <p className="text-sm text-[#6e6a60] dark:text-[#9eb0a3]">
               {BIG_SCRUB_SPECIES.length} authentic Northeast NSW Lowland Subtropical Rainforest species with spacing, aspect, soil, elevation, and conservation profiles.
             </p>
           </div>
-          <span className="text-xs font-bold px-3 py-1 rounded-full bg-[#f5efe3] text-[#1f3a2e]">
+          <span className="text-xs font-bold px-3 py-1 rounded-full bg-[#f5efe3] dark:bg-[#1e3128] text-[#1f3a2e] dark:text-[#a8d8ba]">
             Showing {filtered.length} species
           </span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           <div className="relative">
-            <Search className="w-4 h-4 text-[#7c7669] absolute left-3 top-2.5" />
+            <Search className="w-4 h-4 text-[#7c7669] dark:text-[#84998b] absolute left-3 top-2.5" />
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -78,13 +78,13 @@ export function SpeciesExplorer({ activeZoneName, onPinToZone }: Props) {
           </select>
         </div>
 
-        <div className="flex flex-wrap gap-4 text-xs font-medium text-[#1f3a2e]">
+        <div className="flex flex-wrap gap-4 text-xs font-medium text-[#1f3a2e] dark:text-[#d5e1d7]">
           <label className="flex items-center gap-2 cursor-pointer">
-            <input type="checkbox" checked={onlyThreatened} onChange={(e) => setOnlyThreatened(e.target.checked)} className="accent-[#1f3a2e]" />
+            <input type="checkbox" checked={onlyThreatened} onChange={(e) => setOnlyThreatened(e.target.checked)} className="accent-[#1f3a2e] dark:accent-[#5ea981]" />
             NSW / EPBC Threatened Species Only (High Grant Priority)
           </label>
           <label className="flex items-center gap-2 cursor-pointer">
-            <input type="checkbox" checked={onlyBushFood} onChange={(e) => setOnlyBushFood(e.target.checked)} className="accent-[#1f3a2e]" />
+            <input type="checkbox" checked={onlyBushFood} onChange={(e) => setOnlyBushFood(e.target.checked)} className="accent-[#1f3a2e] dark:accent-[#5ea981]" />
             Native Bush Food Species Only
           </label>
         </div>
@@ -96,13 +96,13 @@ export function SpeciesExplorer({ activeZoneName, onPinToZone }: Props) {
             <div className="space-y-1.5">
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <h3 className="font-semibold italic text-[#1f3a2e] text-base leading-snug">{sp.botanicalName}</h3>
-                  <div className="text-sm font-medium text-[#4c4840]">
-                    {sp.commonName} <span className="text-xs text-[#8a8376]">({sp.family})</span>
+                  <h3 className="font-semibold italic text-[#1f3a2e] dark:text-[#a8d8ba] text-base leading-snug">{sp.botanicalName}</h3>
+                  <div className="text-sm font-medium text-[#4c4840] dark:text-[#eef3ec]">
+                    {sp.commonName} <span className="text-xs text-[#8a8376] dark:text-[#8fa395]">({sp.family})</span>
                   </div>
                 </div>
                 {sp.conservationStatus !== "Least Concern" ? (
-                  <span className="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-950 inline-flex items-center gap-0.5">
+                  <span className="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 dark:bg-amber-500/20 text-amber-950 dark:text-amber-300 inline-flex items-center gap-0.5">
                     <ShieldAlert className="w-3 h-3" /> {sp.conservationStatus.split(" ")[0]}
                   </span>
                 ) : null}
@@ -112,24 +112,24 @@ export function SpeciesExplorer({ activeZoneName, onPinToZone }: Props) {
                 <span className="px-2 py-0.5 rounded-full text-white font-semibold" style={{ backgroundColor: STRATUM_META[sp.stratum].color }}>
                   {STRATUM_META[sp.stratum].label.split(" (")[0]}
                 </span>
-                <span className="px-2 py-0.5 rounded-full bg-[#f5efe3] text-[#1f3a2e] font-medium">
+                <span className="px-2 py-0.5 rounded-full bg-[#f5efe3] dark:bg-[#1d2e26] text-[#1f3a2e] dark:text-[#d5e1d7] font-medium">
                   Space: {sp.spacingMinM}–{sp.spacingMaxM} m
                 </span>
-                <span className="px-2 py-0.5 rounded-full bg-[#f5efe3] text-[#1f3a2e]">
+                <span className="px-2 py-0.5 rounded-full bg-[#f5efe3] dark:bg-[#1d2e26] text-[#1f3a2e] dark:text-[#d5e1d7]">
                   {sp.matureHeightM}m H × {sp.matureWidthM}m W
                 </span>
               </div>
 
-              <p className="text-xs text-[#4f4b43] leading-relaxed">{sp.wildlifeValue}</p>
+              <p className="text-xs text-[#4f4b43] dark:text-[#c4cfc5] leading-relaxed">{sp.wildlifeValue}</p>
               {sp.bushFood ? (
-                <div className="text-xs font-semibold text-[#ab711f] flex items-center gap-1">
+                <div className="text-xs font-semibold text-[#ab711f] dark:text-[#e2a94c] flex items-center gap-1">
                   <Sprout className="w-3.5 h-3.5" /> Bush food: {sp.bushFood}
                 </div>
               ) : null}
-              <p className="text-[11px] text-[#6e6a60] bg-[#fbf8f2] rounded-lg p-2 border border-[#efe7d8]">{sp.plantingNotes}</p>
+              <p className="text-[11px] text-[#6e6a60] dark:text-[#a6b8ac] bg-[#fbf8f2] dark:bg-[#1a2821] rounded-lg p-2 border border-[#efe7d8] dark:border-[#2a3e34]">{sp.plantingNotes}</p>
             </div>
 
-            <div className="flex items-center justify-between pt-2 border-t border-[#f1eadc] text-[11px] text-[#6e6a60]">
+            <div className="flex items-center justify-between pt-2 border-t border-[#f1eadc] dark:border-[#24362d] text-[11px] text-[#6e6a60] dark:text-[#9eb0a3]">
               <span>
                 Elev: {sp.elevationMinM}–{sp.elevationMaxM}m · Frost: {sp.frost}
               </span>
@@ -137,7 +137,7 @@ export function SpeciesExplorer({ activeZoneName, onPinToZone }: Props) {
                 <button
                   type="button"
                   onClick={() => onPinToZone(sp.id)}
-                  className="inline-flex items-center gap-1 font-semibold text-[#1f3a2e] hover:text-[#c8892f]"
+                  className="inline-flex items-center gap-1 font-semibold text-[#1f3a2e] dark:text-[#a8d8ba] hover:text-[#c8892f] dark:hover:text-[#e2a94c]"
                 >
                   <Plus className="w-3.5 h-3.5" /> Pin to {activeZoneName.slice(0, 14)}
                 </button>

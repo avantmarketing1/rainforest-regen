@@ -10,7 +10,9 @@ import {
   Loader2,
   LogOut,
   Map as MapIcon,
+  Moon,
   Sprout,
+  Sun,
   Trees,
 } from "lucide-react";
 import { api, saveClientSession } from "./api";
@@ -25,6 +27,7 @@ import {
   LANDFORM_LABELS,
   STRATUM_META,
 } from "./engine/recommendationEngine";
+import { useTheme } from "./hooks/useTheme";
 import type { LandownerUser, RegenProject, RegenZone } from "./types";
 import { exportNurseryOrderCsv, exportRegenPlanPdf } from "./utils/pdfExport";
 
@@ -48,6 +51,7 @@ function makeBlankProject(ownerName: string): RegenProject {
 }
 
 export default function App() {
+  const { isDark, toggleTheme } = useTheme();
   const [user, setUser] = useState<LandownerUser | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
 
@@ -252,7 +256,7 @@ export default function App() {
 
   if (authLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#fbf8f2] text-[#1f3a2e] gap-2 text-sm font-medium">
+      <div className="min-h-screen flex items-center justify-center bg-[#fbf8f2] dark:bg-[#0d1411] text-[#1f3a2e] dark:text-[#e8eee6] gap-2 text-sm font-medium">
         <Loader2 className="w-5 h-5 animate-spin text-[#c8892f]" /> Checking Field to Forest Landowner Account…
       </div>
     );
@@ -261,6 +265,8 @@ export default function App() {
   if (!user || !activeProject || !summary) {
     return (
       <AuthGate
+        isDark={isDark}
+        onToggleTheme={toggleTheme}
         onAuthenticated={async (u) => {
           setUser(u);
           await loadProjectsForUser(u);
@@ -270,9 +276,9 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#fbf8f2]">
+    <div className="min-h-screen flex flex-col bg-[#fbf8f2] dark:bg-[#0d1411]">
       {/* Unified Top Bar */}
-      <header className="sticky top-0 z-30 bg-[#1f3a2e] text-[#fbf8f2] border-b border-white/10 shadow-sm">
+      <header className="sticky top-0 z-30 bg-[#1f3a2e] dark:bg-[#111c17] text-[#fbf8f2] border-b border-white/10 dark:border-[#24362d] shadow-sm">
         <div className="max-w-[1520px] mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <img src="/rainforest/app/icon.svg" alt="" className="w-8 h-8 rounded-xl" />
@@ -283,11 +289,11 @@ export default function App() {
           </div>
 
           {/* Center Tabs */}
-          <div className="flex items-center gap-1 bg-white/10 p-1 rounded-full text-xs font-semibold">
+          <div className="flex items-center gap-1 bg-white/10 dark:bg-white/5 p-1 rounded-full text-xs font-semibold">
             <button
               onClick={() => setTab("map")}
               className={`px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5 transition ${
-                tab === "map" ? "bg-[#fbf8f2] text-[#1f3a2e]" : "text-[#dce6de] hover:text-white"
+                tab === "map" ? "bg-[#fbf8f2] text-[#1f3a2e] dark:bg-[#2f684e] dark:text-white" : "text-[#dce6de] hover:text-white"
               }`}
             >
               <MapIcon className="w-3.5 h-3.5" /> Map &amp; Zones ({activeProject.zones.length})
@@ -295,7 +301,7 @@ export default function App() {
             <button
               onClick={() => setTab("plan")}
               className={`px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5 transition ${
-                tab === "plan" ? "bg-[#fbf8f2] text-[#1f3a2e]" : "text-[#dce6de] hover:text-white"
+                tab === "plan" ? "bg-[#fbf8f2] text-[#1f3a2e] dark:bg-[#2f684e] dark:text-white" : "text-[#dce6de] hover:text-white"
               }`}
             >
               <FileText className="w-3.5 h-3.5" /> Plan &amp; Nursery Order
@@ -303,7 +309,7 @@ export default function App() {
             <button
               onClick={() => setTab("flora")}
               className={`px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5 transition ${
-                tab === "flora" ? "bg-[#fbf8f2] text-[#1f3a2e]" : "text-[#dce6de] hover:text-white"
+                tab === "flora" ? "bg-[#fbf8f2] text-[#1f3a2e] dark:bg-[#2f684e] dark:text-white" : "text-[#dce6de] hover:text-white"
               }`}
             >
               <Leaf className="w-3.5 h-3.5" /> Big Scrub Flora ({BIG_SCRUB_SPECIES.length})
@@ -334,6 +340,15 @@ export default function App() {
             </a>
             <button
               type="button"
+              onClick={toggleTheme}
+              className="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-[#e2b46b] transition"
+              title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+              aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+            >
+              {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </button>
+            <button
+              type="button"
               onClick={handleLogout}
               className="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-[#e7b4b4]"
               title={`Sign out (${user.email})`}
@@ -345,7 +360,7 @@ export default function App() {
       </header>
 
       {/* Project Metadata Strip */}
-      <div className="bg-[#f5efe3] border-b border-[#e4dac5]">
+      <div className="bg-[#f5efe3] dark:bg-[#131e19] border-b border-[#e4dac5] dark:border-[#24362d]">
         <div className="max-w-[1520px] mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5 text-xs">
           <div className="flex flex-wrap items-center gap-2">
             <select
@@ -355,7 +370,7 @@ export default function App() {
                 const found = projects.find((p) => p.id === e.target.value);
                 setSelectedZoneId(found?.zones[0]?.id ?? null);
               }}
-              className="rounded-lg border border-[#d5cab4] bg-white px-2.5 py-1.5 font-semibold text-[#1f3a2e]"
+              className="rounded-lg border border-[#d5cab4] dark:border-[#2f453a] bg-white dark:bg-[#1a2821] px-2.5 py-1.5 font-semibold text-[#1f3a2e] dark:text-[#eef3ec]"
             >
               {projects.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -368,18 +383,18 @@ export default function App() {
               value={activeProject.name}
               onChange={(e) => updateProject((p) => ({ ...p, name: e.target.value }))}
               placeholder="Project / Farm Name"
-              className="rounded-lg border border-[#d5cab4] bg-white px-2.5 py-1.5 font-medium text-[#22211d] w-44"
+              className="rounded-lg border border-[#d5cab4] dark:border-[#2f453a] bg-white dark:bg-[#1a2821] px-2.5 py-1.5 font-medium text-[#22211d] dark:text-[#eef3ec] w-44"
             />
             <input
               value={activeProject.lotDp}
               onChange={(e) => updateProject((p) => ({ ...p, lotDp: e.target.value }))}
               placeholder="Lot / DP (optional)"
-              className="rounded-lg border border-[#d5cab4] bg-white px-2.5 py-1.5 text-[#22211d] w-36"
+              className="rounded-lg border border-[#d5cab4] dark:border-[#2f453a] bg-white dark:bg-[#1a2821] px-2.5 py-1.5 text-[#22211d] dark:text-[#eef3ec] w-36"
             />
             <select
               value={activeProject.lga}
               onChange={(e) => updateProject((p) => ({ ...p, lga: e.target.value }))}
-              className="rounded-lg border border-[#d5cab4] bg-white px-2.5 py-1.5 text-[#22211d]"
+              className="rounded-lg border border-[#d5cab4] dark:border-[#2f453a] bg-white dark:bg-[#1a2821] px-2.5 py-1.5 text-[#22211d] dark:text-[#eef3ec]"
             >
               {NR_LGAS.map((l) => (
                 <option key={l} value={l}>
@@ -387,19 +402,22 @@ export default function App() {
                 </option>
               ))}
             </select>
-            <button onClick={handleNewProject} className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#d5cab4] bg-white hover:bg-[#fbf8f2] font-semibold text-[#1f3a2e]">
+            <button
+              onClick={handleNewProject}
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#d5cab4] dark:border-[#2f453a] bg-white dark:bg-[#1a2821] hover:bg-[#fbf8f2] dark:hover:bg-[#23352c] font-semibold text-[#1f3a2e] dark:text-[#dce7de]"
+            >
               <FolderPlus className="w-3.5 h-3.5" /> New Plan
             </button>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 text-[#1f3a2e] font-semibold">
+          <div className="flex flex-wrap items-center gap-3 text-[#1f3a2e] dark:text-[#dce7de] font-semibold">
             <span>{summary.totalAreaHa.toFixed(2)} ha</span>
-            <span>·</span>
+            <span className="opacity-50">·</span>
             <span>{summary.totalStems.toLocaleString()} stems</span>
-            <span>·</span>
+            <span className="opacity-50">·</span>
             <span>{summary.uniqueSpeciesCount} species</span>
-            <span>·</span>
-            <span className="text-[#ab711f]">Est. ${Math.round(summary.estTotalAud).toLocaleString()} AUD</span>
+            <span className="opacity-50">·</span>
+            <span className="text-[#ab711f] dark:text-[#e2a94c]">Est. ${Math.round(summary.estTotalAud).toLocaleString()} AUD</span>
           </div>
         </div>
       </div>
@@ -433,8 +451,8 @@ export default function App() {
                       onClick={() => setSelectedZoneId(z.id)}
                       className={`px-3 py-1 rounded-full text-xs font-semibold border transition inline-flex items-center gap-1.5 ${
                         selectedZone?.id === z.id
-                          ? "bg-[#1f3a2e] text-white border-[#1f3a2e]"
-                          : "bg-white text-[#1f3a2e] border-[#dcd2be] hover:bg-[#f5efe3]"
+                          ? "bg-[#1f3a2e] dark:bg-[#2f684e] text-white border-[#1f3a2e] dark:border-[#3c8061]"
+                          : "bg-white dark:bg-[#141f1a] text-[#1f3a2e] dark:text-[#d5e1d7] border-[#dcd2be] dark:border-[#2a3f34] hover:bg-[#f5efe3] dark:hover:bg-[#1d2e26]"
                       }`}
                     >
                       <span className="w-2 h-2 rounded-full" style={{ backgroundColor: z.color }} />
@@ -454,11 +472,11 @@ export default function App() {
               ) : (
                 <div className="ftf-card p-6 text-center space-y-3">
                   <Trees className="w-10 h-10 text-[#c8892f] mx-auto" />
-                  <h2 className="text-xl font-semibold text-[#1f3a2e]">Draw Your First Regen Zone</h2>
-                  <p className="text-sm text-[#6e6a60]">
+                  <h2 className="text-xl font-semibold text-[#1f3a2e] dark:text-[#eef3ec]">Draw Your First Regen Zone</h2>
+                  <p className="text-sm text-[#6e6a60] dark:text-[#9eb0a3]">
                     Search your NSW Lot/DP or address on the map, then click <strong>+ Draw Regen Zone</strong> to outline a creek bank, gully, slope, or ridge.
                   </p>
-                  <ul className="text-left text-xs text-[#4c4840] bg-[#fbf8f2] rounded-xl p-3.5 space-y-1.5 border border-[#ece3d1]">
+                  <ul className="text-left text-xs text-[#4c4840] dark:text-[#c4cfc5] bg-[#fbf8f2] dark:bg-[#1a2821] rounded-xl p-3.5 space-y-1.5 border border-[#ece3d1] dark:border-[#2a3e34]">
                     <li>• Auto-calculates exact area (ha / m²) &amp; elevation (m ASL)</li>
                     <li>• Programmatically matches {BIG_SCRUB_SPECIES.length} authentic Big Scrub native species</li>
                     <li>• Computes strata spacing guides, stem counts &amp; grant budget</li>
@@ -472,7 +490,7 @@ export default function App() {
 
         {tab === "plan" ? (
           <div className="space-y-6">
-            <div className="ftf-card p-6 bg-gradient-to-r from-[#1f3a2e] to-[#2c4e3e] text-[#fbf8f2] flex flex-wrap items-center justify-between gap-4 border-[#1f3a2e]">
+            <div className="ftf-card p-6 bg-gradient-to-r from-[#1f3a2e] to-[#2c4e3e] dark:from-[#162b21] dark:to-[#1f3f31] text-[#fbf8f2] flex flex-wrap items-center justify-between gap-4 border-[#1f3a2e] dark:border-[#2c4d3e]">
               <div>
                 <div className="text-xs font-semibold uppercase tracking-widest text-[#e2b46b]">
                   Grant Compliance &amp; Local Nursery Ordering
@@ -502,32 +520,32 @@ export default function App() {
             </div>
 
             {summary.nurseryOrder.length === 0 ? (
-              <div className="ftf-card p-8 text-center text-sm text-[#6e6a60]">
+              <div className="ftf-card p-8 text-center text-sm text-[#6e6a60] dark:text-[#9eb0a3]">
                 Draw at least one regen zone on the <strong>Map &amp; Zones</strong> tab to generate your consolidated nursery order &amp; grant PDF!
               </div>
             ) : (
               <>
                 {/* Consolidated Nursery Order Table */}
                 <div className="ftf-card overflow-hidden">
-                  <div className="p-4 border-b border-[#ece3d1] flex flex-wrap items-center justify-between gap-2">
+                  <div className="p-4 border-b border-[#ece3d1] dark:border-[#26382f] flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <h3 className="font-semibold text-[#1f3a2e] text-lg">Consolidated Nursery Order Sheet (Alphabetical)</h3>
-                      <p className="text-xs text-[#6e6a60]">
+                      <h3 className="font-semibold text-[#1f3a2e] dark:text-[#eef3ec] text-lg">Consolidated Nursery Order Sheet (Alphabetical)</h3>
+                      <p className="text-xs text-[#6e6a60] dark:text-[#9eb0a3]">
                         Ready to email to Firewheel Rainforest Nursery, Big Scrub Landcare, or Northern Rivers community nurseries.
                       </p>
                     </div>
                     <div className="text-right text-xs">
                       <div>
-                        Tubestock Est.: <strong className="text-[#1f3a2e]">${summary.estTubestockAud.toFixed(2)} AUD</strong>
+                        Tubestock Est.: <strong className="text-[#1f3a2e] dark:text-[#eef3ec]">${summary.estTubestockAud.toFixed(2)} AUD</strong>
                       </div>
-                      <div className="text-[#6e6a60]">
+                      <div className="text-[#6e6a60] dark:text-[#9eb0a3]">
                         Guards &amp; Stakes Est.: ${summary.estGuardsStakesAud.toFixed(2)} AUD
                       </div>
                     </div>
                   </div>
                   <div className="overflow-x-auto">
                     <table className="w-full text-sm text-left">
-                      <thead className="bg-[#f5efe3] text-[#1f3a2e] text-xs uppercase">
+                      <thead className="bg-[#f5efe3] dark:bg-[#1a2821] text-[#1f3a2e] dark:text-[#c7d9cc] text-xs uppercase">
                         <tr>
                           <th className="p-3">Botanical Name</th>
                           <th className="p-3">Common Name</th>
@@ -539,15 +557,15 @@ export default function App() {
                           <th className="p-3 text-right">Est. AUD</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#eee6d8]">
+                      <tbody className="divide-y divide-[#eee6d8] dark:divide-[#24362d]">
                         {summary.nurseryOrder.map((n) => (
-                          <tr key={n.species.id} className="hover:bg-[#fbf8f2]">
-                            <td className="p-3 font-semibold italic text-[#1f3a2e]">{n.species.botanicalName}</td>
+                          <tr key={n.species.id} className="hover:bg-[#fbf8f2] dark:hover:bg-[#1a2821]/70">
+                            <td className="p-3 font-semibold italic text-[#1f3a2e] dark:text-[#a8d8ba]">{n.species.botanicalName}</td>
                             <td className="p-3">{n.species.commonName}</td>
                             <td className="p-3 text-xs">{STRATUM_META[n.species.stratum].label.split(" (")[0]}</td>
                             <td className="p-3 text-xs">
                               {n.species.conservationStatus !== "Least Concern" ? (
-                                <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-semibold">
+                                <span className="px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-500/20 text-amber-900 dark:text-amber-300 font-semibold">
                                   {n.species.conservationStatus}
                                 </span>
                               ) : (
@@ -557,8 +575,8 @@ export default function App() {
                             <td className="p-3 text-xs whitespace-nowrap">
                               {n.species.spacingMinM}–{n.species.spacingMaxM} m
                             </td>
-                            <td className="p-3 text-xs text-[#6e6a60]">{n.zonesUsed.join(", ")}</td>
-                            <td className="p-3 text-right font-bold text-[#1f3a2e]">{n.totalQuantity}</td>
+                            <td className="p-3 text-xs text-[#6e6a60] dark:text-[#9eb0a3]">{n.zonesUsed.join(", ")}</td>
+                            <td className="p-3 text-right font-bold text-[#1f3a2e] dark:text-[#eef3ec]">{n.totalQuantity}</td>
                             <td className="p-3 text-right font-mono-code text-xs">${n.estSubtotalAud.toFixed(2)}</td>
                           </tr>
                         ))}
@@ -570,28 +588,28 @@ export default function App() {
                 {/* Zone Spacing Summaries & 3-Year VMP Schedule */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
                   <div className="ftf-card p-5 space-y-3">
-                    <h3 className="font-semibold text-[#1f3a2e] text-lg flex items-center gap-2">
+                    <h3 className="font-semibold text-[#1f3a2e] dark:text-[#eef3ec] text-lg flex items-center gap-2">
                       <Sprout className="w-4 h-4 text-[#c8892f]" /> Zone Prescriptions
                     </h3>
                     {summary.zonePlans.map((zp) => (
-                      <div key={zp.zone.id} className="rounded-xl bg-[#fbf8f2] border border-[#ebe2d0] p-3.5 text-xs space-y-1.5">
-                        <div className="font-semibold text-sm text-[#1f3a2e]">
+                      <div key={zp.zone.id} className="rounded-xl bg-[#fbf8f2] dark:bg-[#1a2821] border border-[#ebe2d0] dark:border-[#2a3e34] p-3.5 text-xs space-y-1.5">
+                        <div className="font-semibold text-sm text-[#1f3a2e] dark:text-[#eef3ec]">
                           {zp.zone.name} · {LANDFORM_LABELS[zp.zone.landform]}
                         </div>
-                        <p className="text-[#4f4b43]">{zp.ecologicalSummary}</p>
+                        <p className="text-[#4f4b43] dark:text-[#c4cfc5]">{zp.ecologicalSummary}</p>
                       </div>
                     ))}
                   </div>
 
                   <div className="ftf-card p-5 space-y-3">
-                    <h3 className="font-semibold text-[#1f3a2e] text-lg">3-Year Big Scrub VMP Maintenance Schedule</h3>
+                    <h3 className="font-semibold text-[#1f3a2e] dark:text-[#eef3ec] text-lg">3-Year Big Scrub VMP Maintenance Schedule</h3>
                     {getMaintenanceSchedule().map((step) => (
-                      <div key={step.phase} className="rounded-xl bg-[#fbf8f2] border border-[#ebe2d0] p-3 text-xs space-y-0.5">
-                        <div className="flex items-center justify-between font-semibold text-[#1f3a2e]">
+                      <div key={step.phase} className="rounded-xl bg-[#fbf8f2] dark:bg-[#1a2821] border border-[#ebe2d0] dark:border-[#2a3e34] p-3 text-xs space-y-0.5">
+                        <div className="flex items-center justify-between font-semibold text-[#1f3a2e] dark:text-[#eef3ec]">
                           <span>{step.phase}</span>
-                          <span className="text-[#c8892f]">{step.timing}</span>
+                          <span className="text-[#c8892f] dark:text-[#e2a94c]">{step.timing}</span>
                         </div>
-                        <p className="text-[#4f4b43] leading-relaxed">{step.tasks}</p>
+                        <p className="text-[#4f4b43] dark:text-[#c4cfc5] leading-relaxed">{step.tasks}</p>
                       </div>
                     ))}
                   </div>
@@ -607,7 +625,7 @@ export default function App() {
       </main>
 
       {toast ? (
-        <div className="fixed bottom-5 right-5 z-50 bg-[#1f3a2e] text-[#fbf8f2] px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2 text-xs font-semibold border border-[#c8892f]/40">
+        <div className="fixed bottom-5 right-5 z-50 bg-[#1f3a2e] dark:bg-[#162b21] text-[#fbf8f2] px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2 text-xs font-semibold border border-[#c8892f]/40">
           <CheckCircle2 className="w-4 h-4 text-[#e2b46b]" />
           {toast}
         </div>
