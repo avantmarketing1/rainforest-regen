@@ -112,6 +112,10 @@ export default function App() {
           if (!res.entitlement || res.entitlement.allowed) {
             await loadProjectsForUser(res.user, res.property ?? null);
           }
+        } else {
+          saveClientSession(null, null);
+          setUser(null);
+          setEntitlement(null);
         }
       } catch {
         /* show auth gate */

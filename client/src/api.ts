@@ -21,6 +21,8 @@ export function saveClientSession(token: string | null, user: LandownerUser | nu
     } else {
       localStorage.removeItem(TOKEN_KEY);
       localStorage.removeItem(USER_KEY);
+      localStorage.removeItem("canopy_auth_token");
+      localStorage.removeItem("canopy_auth_user");
     }
   } catch {
     /* ignore */
