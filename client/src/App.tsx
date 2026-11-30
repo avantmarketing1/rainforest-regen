@@ -542,7 +542,7 @@ export default function App() {
                   </p>
                   <ul className="text-left text-xs text-[#4c4840] dark:text-[#c4cfc5] bg-[#fbf8f2] dark:bg-[#1a2821] rounded-xl p-3.5 space-y-1.5 border border-[#ece3d1] dark:border-[#2a3e34]">
                     <li>• Auto-calculates exact area (ha / m²) &amp; elevation (m ASL)</li>
-                    <li>• Programmatically matches {BIG_SCRUB_SPECIES.length} authentic Big Scrub native species</li>
+                    <li>• Matches {BIG_SCRUB_SPECIES.length} authentic Big Scrub native species to your site</li>
                     <li>• Computes strata spacing guides, stem counts &amp; grant budget</li>
                     <li>• Exports a grant-ready PDF &amp; alphabetical nursery order CSV</li>
                   </ul>

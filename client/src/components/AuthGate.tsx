@@ -166,8 +166,8 @@ export function AuthGate({ onAuthenticated, isDark, onToggleTheme }: Props) {
             <Trees className="w-4 h-4 text-[#2f684e] dark:text-[#7ec39a]" /> New to Field to Forest?
           </div>
           <p className="text-[11px] text-[#575248] dark:text-[#b4c3b8] leading-relaxed">
-            Pin your property on Google Maps once — <strong>100% free forever within 50 km of the Big Scrub</strong>, or start a full{" "}
-            <strong>30-day free trial</strong> Australia-wide (no card upfront).
+            Create one account for all three farm apps — <strong>free for landowners in the Northern Rivers region of NSW</strong>, or start a full{" "}
+            <strong>30-day free trial</strong> anywhere else (no card needed).
           </p>
           <a href="/signup?next=/rainforest/app" className="ftf-btn ftf-btn-ochre w-full py-2 text-xs justify-center">
             Create Free Account &amp; Map Property <ArrowRight className="w-3.5 h-3.5" />
@@ -218,8 +218,8 @@ export function EntitlementGate({
             {needsVerify
               ? `Please click the verification link we sent to ${user.email} before pinning your property on the map.`
               : needsOnboarding
-                ? "Pin your property on Google Maps so we can check your 50 km Big Scrub free zone eligibility and pre-load your exact coordinates & Lot/DP."
-                : "All your rainforest regen zones, species lists, and plans are safely preserved. Activate your $20 AUD/month membership to unlock all 3 Field to Forest apps together."}
+                ? "Mark your property on the map so we can check your Northern Rivers NSW free access and load your Lot/DP details automatically."
+                : "All your rainforest regen zones, species lists, and plans are safely kept on your account. Activate your $20 AUD/month membership to keep using all 3 Field to Forest apps together."}
           </p>
         </div>
 
