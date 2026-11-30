@@ -1,4 +1,4 @@
-import type { LandownerUser, RegenProject } from "./types";
+import type { LandownerPropertySeed, LandownerUser, RegenProject, UserEntitlement } from "./types";
 
 const API_BASE = "/rainforest/app/api";
 // Shares the exact same localStorage keys as Canopy (/permaculture/app) alongside the shared HttpOnly cookie!
@@ -43,9 +43,21 @@ async function req<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export const api = {
-  me: () => req<{ authenticated: boolean; token?: string; user: LandownerUser | null }>("/auth/me"),
+  me: () =>
+    req<{
+      authenticated: boolean;
+      token?: string;
+      user: LandownerUser | null;
+      entitlement?: UserEntitlement | null;
+      property?: LandownerPropertySeed | null;
+    }>("/auth/me"),
   login: async (email: string, password: string) => {
-    const res = await req<{ token: string; user: LandownerUser }>("/auth/login", {
+    const res = await req<{
+      token: string;
+      user: LandownerUser;
+      entitlement?: UserEntitlement | null;
+      property?: LandownerPropertySeed | null;
+    }>("/auth/login", {
       method: "POST",
       body: JSON.stringify({ email, password }),
     });

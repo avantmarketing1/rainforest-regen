@@ -16,7 +16,7 @@ import {
   Trees,
 } from "lucide-react";
 import { api, saveClientSession } from "./api";
-import { AuthGate } from "./components/AuthGate";
+import { AuthGate, EntitlementGate } from "./components/AuthGate";
 import { RegenMap } from "./components/RegenMap";
 import { SpeciesExplorer } from "./components/SpeciesExplorer";
 import { ZonePlanPanel } from "./components/ZonePlanPanel";
@@ -28,7 +28,7 @@ import {
   STRATUM_META,
 } from "./engine/recommendationEngine";
 import { useTheme } from "./hooks/useTheme";
-import type { LandownerUser, RegenProject, RegenZone } from "./types";
+import type { LandownerPropertySeed, LandownerUser, RegenProject, RegenZone, UserEntitlement } from "./types";
 import { exportNurseryOrderCsv, exportRegenPlanPdf } from "./utils/pdfExport";
 
 const ZONE_COLORS = ["#2f6b4f", "#c8892f", "#3b82f6", "#7c5877", "#15803d", "#b45309", "#0f766e"];
@@ -53,6 +53,7 @@ function makeBlankProject(ownerName: string): RegenProject {
 export default function App() {
   const { isDark, toggleTheme } = useTheme();
   const [user, setUser] = useState<LandownerUser | null>(null);
+  const [entitlement, setEntitlement] = useState<UserEntitlement | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
 
   const [projects, setProjects] = useState<RegenProject[]>([]);
@@ -70,7 +71,7 @@ export default function App() {
     setTimeout(() => setToast((cur) => (cur === msg ? null : cur)), 3400);
   };
 
-  const loadProjectsForUser = useCallback(async (u: LandownerUser) => {
+  const loadProjectsForUser = useCallback(async (u: LandownerUser, propertySeed?: LandownerPropertySeed | null) => {
     try {
       const res = await api.listProjects();
       if (res.projects.length > 0) {
@@ -78,7 +79,17 @@ export default function App() {
         setActiveId(res.projects[0].id);
         setSelectedZoneId(res.projects[0].zones[0]?.id ?? null);
       } else {
-        const starter = makeBlankProject(u.name);
+        const baseStarter = makeBlankProject(u.name);
+        const starter: RegenProject =
+          propertySeed && propertySeed.lat != null && propertySeed.lng != null
+            ? {
+                ...baseStarter,
+                centerLat: propertySeed.lat,
+                centerLng: propertySeed.lng,
+                address: propertySeed.address || baseStarter.address,
+                lotDp: propertySeed.lotDp || baseStarter.lotDp,
+              }
+            : baseStarter;
         setProjects([starter]);
         setActiveId(starter.id);
         await api.saveProject(starter).catch(() => {});
@@ -97,7 +108,10 @@ export default function App() {
         if (res.authenticated && res.user) {
           if (res.token) saveClientSession(res.token, res.user);
           setUser(res.user);
-          await loadProjectsForUser(res.user);
+          setEntitlement(res.entitlement ?? null);
+          if (!res.entitlement || res.entitlement.allowed) {
+            await loadProjectsForUser(res.user, res.property ?? null);
+          }
         }
       } catch {
         /* show auth gate */
@@ -251,6 +265,7 @@ export default function App() {
   const handleLogout = async () => {
     await api.logout();
     setUser(null);
+    setEntitlement(null);
     setProjects([]);
   };
 
@@ -262,16 +277,46 @@ export default function App() {
     );
   }
 
-  if (!user || !activeProject || !summary) {
+  if (!user) {
     return (
       <AuthGate
         isDark={isDark}
         onToggleTheme={toggleTheme}
-        onAuthenticated={async (u) => {
+        onAuthenticated={async (u, ent, prop) => {
           setUser(u);
-          await loadProjectsForUser(u);
+          setEntitlement(ent ?? null);
+          if (!ent || ent.allowed) {
+            await loadProjectsForUser(u, prop ?? null);
+          }
         }}
       />
+    );
+  }
+
+  if (entitlement && (!entitlement.emailVerified || !entitlement.onboardingComplete || !entitlement.allowed)) {
+    return (
+      <EntitlementGate
+        user={user}
+        entitlement={entitlement}
+        onRefresh={async () => {
+          const res = await api.me();
+          if (res.authenticated && res.user) {
+            setEntitlement(res.entitlement ?? null);
+            if (!res.entitlement || res.entitlement.allowed) {
+              await loadProjectsForUser(res.user, res.property ?? null);
+            }
+          }
+        }}
+        onLogout={handleLogout}
+      />
+    );
+  }
+
+  if (!activeProject || !summary) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#fbf8f2] dark:bg-[#0d1411] text-[#1f3a2e] dark:text-[#e8eee6] gap-2 text-sm font-medium">
+        <Loader2 className="w-5 h-5 animate-spin text-[#c8892f]" /> Loading your regen plan…
+      </div>
     );
   }
 
@@ -338,6 +383,13 @@ export default function App() {
             >
               Canopy App <ExternalLink className="w-3 h-3" />
             </a>
+            <a
+              href="/billing?next=/rainforest/app"
+              className="hidden lg:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-[#e2b46b] font-medium"
+              title="Manage your Field to Forest Ecosystem Membership"
+            >
+              Membership
+            </a>
             <button
               type="button"
               onClick={toggleTheme}
@@ -358,6 +410,18 @@ export default function App() {
           </div>
         </div>
       </header>
+
+      {entitlement?.tier === "trial" && entitlement.allowed ? (
+        <div className="bg-amber-500/15 border-b border-amber-500/30 px-4 py-1.5 text-center text-xs text-[#1f3a2e] dark:text-[#f5efe3] flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+          <span>
+            <strong>30-Day Free Trial</strong> · {entitlement.trialDaysLeft ?? 1}{" "}
+            {(entitlement.trialDaysLeft ?? 1) === 1 ? "day" : "days"} left across all 3 Field to Forest apps
+          </span>
+          <a href="/billing?next=/rainforest/app" className="font-bold text-[#c8892f] dark:text-[#e2a94c] underline underline-offset-2">
+            Upgrade ($20 AUD/mo) →
+          </a>
+        </div>
+      ) : null}
 
       {/* Project Metadata Strip */}
       <div className="bg-[#f5efe3] dark:bg-[#131e19] border-b border-[#e4dac5] dark:border-[#24362d]">

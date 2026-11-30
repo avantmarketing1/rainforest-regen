@@ -8,6 +8,28 @@ export type Stratum =
   | "groundcover_sedge"
   | "vine";
 
+export interface UserEntitlement {
+  allowed: boolean;
+  tier: "big_scrub_free" | "grandfathered_free" | "admin_override" | "active_sub" | "trial" | "expired";
+  label: string;
+  emailVerified: boolean;
+  onboardingComplete: boolean;
+  isBigScrubFree: boolean;
+  distanceKm: number | null;
+  trialDaysLeft: number | null;
+  trialEndsAt: string | null;
+  subscriptionStatus: string;
+  currentPeriodEnd: string | null;
+  canManageBilling: boolean;
+}
+
+export interface LandownerPropertySeed {
+  address: string;
+  lat: number | null;
+  lng: number | null;
+  lotDp: string;
+}
+
 export type SuccessionStage = "pioneer" | "secondary" | "climax";
 
 export type Landform =
